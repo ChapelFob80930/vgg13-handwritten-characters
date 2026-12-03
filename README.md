@@ -116,6 +116,10 @@ Compared on the same split with a small two-convolution CNN ([`baseline.py`](bas
 
 **+0.96 points for about 25× the parameters.** For this task the small model is the better trade unless that last point matters. This is a single run of each, with no variance estimate. The two used different learning rates (1e-3 baseline, 1e-4 VGG-13) and early-stopping patience (5 and 15), and ran on different hardware, so training times are not compared. Baseline log: [`docs/baseline_log.txt`](docs/baseline_log.txt).
 
+## Experiment notebook
+
+[`notebooks/vgg13_vs_baseline.ipynb`](notebooks/vgg13_vs_baseline.ipynb) builds both models, trains the baseline and compares them on the test split. Set the `DATA_DIR` environment variable to your dataset folder, and `RETRAIN_VGG=1` to train VGG-13 too.
+
 ## Try it
 
 **In the browser:** [draw a character](https://chapelfob80930.github.io/vgg13-handwritten-characters/). The model runs locally through ONNX Runtime Web.
