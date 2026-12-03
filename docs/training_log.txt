@@ -1,0 +1,57 @@
+epoch 0 :- Training Loss = 3.193320197471674, Training Accuracy = 0.08534580498866214, Validation Loss = 2.0957680225372313, Validation Accuracy = 0.29054232804232805
+epoch 1 :- Training Loss = 1.6914834963238758, Training Accuracy = 0.4373015873015873, Validation Loss = 0.7742948810259501, Validation Accuracy = 0.7256613756613757
+epoch 2 :- Training Loss = 0.9076785838258439, Training Accuracy = 0.6960884353741497, Validation Loss = 0.5194099545478821, Validation Accuracy = 0.8150793650793651
+epoch 3 :- Training Loss = 0.6540722916091698, Training Accuracy = 0.7810515873015873, Validation Loss = 0.4339768096804619, Validation Accuracy = 0.8460978835978836
+epoch 4 :- Training Loss = 0.5275062703783961, Training Accuracy = 0.824234693877551, Validation Loss = 0.35601190055410065, Validation Accuracy = 0.8744708994708995
+epoch 5 :- Training Loss = 0.44099324466525647, Training Accuracy = 0.8516298185941044, Validation Loss = 0.3368902583916982, Validation Accuracy = 0.8824074074074074
+epoch 6 :- Training Loss = 0.3941778670186582, Training Accuracy = 0.8654195011337869, Validation Loss = 0.31112737705310184, Validation Accuracy = 0.8898809523809523
+epoch 7 :- Training Loss = 0.3598532975799795, Training Accuracy = 0.8784013605442177, Validation Loss = 0.31621642634272573, Validation Accuracy = 0.883531746031746
+epoch 8 :- Training Loss = 0.3322754145424435, Training Accuracy = 0.8862528344671202, Validation Loss = 0.29195232937733334, Validation Accuracy = 0.8972883597883597
+epoch 9 :- Training Loss = 0.3015780816043633, Training Accuracy = 0.8938066893424036, Validation Loss = 0.2821881410976251, Validation Accuracy = 0.9009920634920635
+epoch 10 :- Training Loss = 0.2858140351979629, Training Accuracy = 0.8998157596371882, Validation Loss = 0.2836052879691124, Validation Accuracy = 0.9020502645502646
+epoch 11 :- Training Loss = 0.2758237791882045, Training Accuracy = 0.903188775510204, Validation Loss = 0.2764994402726491, Validation Accuracy = 0.9029761904761905
+epoch 12 :- Training Loss = 0.2589701070193795, Training Accuracy = 0.9072562358276643, Validation Loss = 0.27405045653382937, Validation Accuracy = 0.9048941798941799
+epoch 13 :- Training Loss = 0.24706576834770216, Training Accuracy = 0.9108985260770975, Validation Loss = 0.26975902219613396, Validation Accuracy = 0.9023148148148148
+epoch 14 :- Training Loss = 0.23441157225465428, Training Accuracy = 0.9134778911564626, Validation Loss = 0.27684454396367075, Validation Accuracy = 0.9046296296296297
+epoch 15 :- Training Loss = 0.22212045923199342, Training Accuracy = 0.9181831065759637, Validation Loss = 0.3044638238847256, Validation Accuracy = 0.9025793650793651
+epoch 16 :- Training Loss = 0.21315707476890605, Training Accuracy = 0.9196286848072562, Validation Loss = 0.2931458321710428, Validation Accuracy = 0.905489417989418
+epoch 17 :- Training Loss = 0.20527105764958306, Training Accuracy = 0.9224631519274377, Validation Loss = 0.2828868148227533, Validation Accuracy = 0.9058862433862434
+epoch 18 :- Training Loss = 0.20078319761956084, Training Accuracy = 0.9247307256235827, Validation Loss = 0.2767235783239206, Validation Accuracy = 0.9072751322751322
+epoch 19 :- Training Loss = 0.1882530787176844, Training Accuracy = 0.9288690476190476, Validation Loss = 0.29729667541881405, Validation Accuracy = 0.9019179894179894
+epoch 20 :- Training Loss = 0.18242942763195522, Training Accuracy = 0.9295068027210884, Validation Loss = 0.2879443986962239, Validation Accuracy = 0.9095899470899471
+epoch 21 :- Training Loss = 0.182199046285688, Training Accuracy = 0.9292091836734694, Validation Loss = 0.2910374919573466, Validation Accuracy = 0.9093253968253968
+epoch 22 :- Training Loss = 0.17739234772929247, Training Accuracy = 0.9313492063492064, Validation Loss = 0.2925189003348351, Validation Accuracy = 0.91005291005291
+epoch 23 :- Training Loss = 0.17101061287457528, Training Accuracy = 0.9327947845804989, Validation Loss = 0.2956411401430766, Validation Accuracy = 0.9072751322751322
+epoch 24 :- Training Loss = 0.16505817566876826, Training Accuracy = 0.9347080498866213, Validation Loss = 0.30261113767822584, Validation Accuracy = 0.910978835978836
+epoch 25 :- Training Loss = 0.1624653688159542, Training Accuracy = 0.9349773242630386, Validation Loss = 0.2983116380870342, Validation Accuracy = 0.9124338624338625
+epoch 26 :- Training Loss = 0.15193739339061405, Training Accuracy = 0.9381944444444444, Validation Loss = 0.31917013550798096, Validation Accuracy = 0.9096560846560846
+epoch 27 :- Training Loss = 0.14996284189755502, Training Accuracy = 0.9394416099773243, Validation Loss = 0.3152320238451163, Validation Accuracy = 0.9093253968253968
+epoch 28 :- Training Loss = 0.15084916987604852, Training Accuracy = 0.9399092970521542, Validation Loss = 0.33816308664778866, Validation Accuracy = 0.9048941798941799
+epoch 29 :- Training Loss = 0.14626277845514857, Training Accuracy = 0.940547052154195, Validation Loss = 0.3143645298977693, Validation Accuracy = 0.906547619047619
+epoch 30 :- Training Loss = 0.14059681825987672, Training Accuracy = 0.9422052154195011, Validation Loss = 0.3280159299572309, Validation Accuracy = 0.9095238095238095
+epoch 31 :- Training Loss = 0.1448304634001376, Training Accuracy = 0.9421910430839002, Validation Loss = 0.32972198240458966, Validation Accuracy = 0.9091931216931217
+epoch 32 :- Training Loss = 0.11454136384840029, Training Accuracy = 0.9513038548752835, Validation Loss = 0.32478262136379876, Validation Accuracy = 0.914484126984127
+epoch 33 :- Training Loss = 0.10864178498909957, Training Accuracy = 0.953514739229025, Validation Loss = 0.3358084723353386, Validation Accuracy = 0.9142857142857143
+epoch 34 :- Training Loss = 0.10608111064125231, Training Accuracy = 0.9546768707482993, Validation Loss = 0.34605446048080923, Validation Accuracy = 0.9139550264550265
+epoch 35 :- Training Loss = 0.10399923989198347, Training Accuracy = 0.9552579365079366, Validation Loss = 0.35405967036883035, Validation Accuracy = 0.9137566137566138
+epoch 36 :- Training Loss = 0.10248386415828398, Training Accuracy = 0.9558815192743764, Validation Loss = 0.3600443242738644, Validation Accuracy = 0.9147486772486773
+epoch 37 :- Training Loss = 0.10016303602606058, Training Accuracy = 0.9569444444444445, Validation Loss = 0.373027415946126, Validation Accuracy = 0.9140873015873016
+epoch 38 :- Training Loss = 0.09810479058195716, Training Accuracy = 0.9577097505668934, Validation Loss = 0.38559280907114346, Validation Accuracy = 0.9128306878306879
+epoch 39 :- Training Loss = 0.09695317183175813, Training Accuracy = 0.9589002267573696, Validation Loss = 0.39231160121659436, Validation Accuracy = 0.9138888888888889
+epoch 40 :- Training Loss = 0.0960005675105081, Training Accuracy = 0.9590277777777778, Validation Loss = 0.4005648672580719, Validation Accuracy = 0.9139550264550265
+epoch 41 :- Training Loss = 0.09434313092218793, Training Accuracy = 0.9601190476190476, Validation Loss = 0.4111539536466201, Validation Accuracy = 0.9136904761904762
+epoch 42 :- Training Loss = 0.09347113418946232, Training Accuracy = 0.9601757369614512, Validation Loss = 0.41239974660178025, Validation Accuracy = 0.9137566137566138
+epoch 43 :- Training Loss = 0.08882694356683371, Training Accuracy = 0.9627976190476191, Validation Loss = 0.4173373038570086, Validation Accuracy = 0.9138888888888889
+epoch 44 :- Training Loss = 0.08843860456692999, Training Accuracy = 0.9631944444444445, Validation Loss = 0.42155939117074015, Validation Accuracy = 0.9138227513227514
+epoch 45 :- Training Loss = 0.08899743586400713, Training Accuracy = 0.96265589569161, Validation Loss = 0.423999864111344, Validation Accuracy = 0.9126322751322752
+epoch 46 :- Training Loss = 0.08835086661755391, Training Accuracy = 0.9636904761904762, Validation Loss = 0.42727501057088374, Validation Accuracy = 0.9126322751322752
+epoch 47 :- Training Loss = 0.08779663081024436, Training Accuracy = 0.9635770975056689, Validation Loss = 0.43008915123840175, Validation Accuracy = 0.9130291005291006
+epoch 48 :- Training Loss = 0.08755112632407226, Training Accuracy = 0.9634353741496599, Validation Loss = 0.43143334264556565, Validation Accuracy = 0.9126322751322752
+epoch 49 :- Training Loss = 0.08736963370356007, Training Accuracy = 0.96312358276644, Validation Loss = 0.43169238045811653, Validation Accuracy = 0.9125661375661376
+epoch 50 :- Training Loss = 0.08705541754708342, Training Accuracy = 0.9635345804988662, Validation Loss = 0.4320148100455602, Validation Accuracy = 0.9128306878306879
+epoch 51 :- Training Loss = 0.08659032918512821, Training Accuracy = 0.9632086167800453, Validation Loss = 0.4323271129280329, Validation Accuracy = 0.912962962962963
+Early stopping at epoch 51
+Training time: 1750.43 seconds
+Best validation epoch: 37
+Best validation accuracy: 0.9147486772486773
+Validation loss at that epoch: 0.3600443242738644

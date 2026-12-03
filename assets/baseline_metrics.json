@@ -1,0 +1,7 @@
+{
+  "parameters": 424996,
+  "epochs_run": 39,
+  "val_accuracy": 0.9114417989417989,
+  "test_accuracy": 0.9097883597883598,
+  "test_macro_f1": 0.9088533749422422
+}

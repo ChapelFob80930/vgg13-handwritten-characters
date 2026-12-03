@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Draw a character | VGG-13 demo</title>
+<style>
+  :root{color-scheme:dark}
+  body{margin:0;background:#0d1117;color:#e6edf3;font:16px/1.5 system-ui,sans-serif}
+  main{max-width:760px;margin:auto;padding:24px}
+  .row{display:flex;gap:28px;flex-wrap:wrap}
+  #pad{background:#000;border:2px solid #30363d;border-radius:12px;touch-action:none;cursor:crosshair;width:280px;height:280px}
+  button{margin-top:10px;padding:8px 18px;border-radius:8px;border:1px solid #30363d;background:#21262d;color:inherit;cursor:pointer}
+  #seen{width:112px;height:112px;image-rendering:pixelated;border:1px solid #30363d}
+  #out{flex:1;min-width:260px}
+  .bar{display:grid;grid-template-columns:24px 1fr 56px;gap:8px;align-items:center;margin:6px 0}
+  .bar div{height:12px;background:#3b82f6;border-radius:6px}
+  a{color:#58a6ff} small{color:#8b949e}
+</style>
+</head>
+<body>
+<main>
+  <h1>Draw a digit or capital letter</h1>
+  <p>A VGG-13 trained on 28×28 characters runs entirely in your browser. Nothing you draw leaves this page.</p>
+  <div class="row">
+    <div>
+      <canvas id="pad" width="280" height="280" aria-label="Drawing pad"></canvas><br>
+      <button id="clear">Clear</button>
+    </div>
+    <div id="out">
+      <p id="status">Loading model (about 21 MB)…</p>
+      <div id="bars"></div>
+      <p><small>What the network sees:</small><br><canvas id="seen" width="28" height="28"></canvas></p>
+    </div>
+  </div>
+  <p><small>Try O vs 0, or L vs I vs 1: these are the model's weakest cases.
+  Scores are softmax outputs, not calibrated probabilities.
+  <a href="https://github.com/ChapelFob80930/vgg13-handwritten-characters">Source code</a></small></p>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.22.0/dist/ort.wasm.min.js"></script>
+<script>
+const CLASSES = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+const $ = id => document.getElementById(id);
+const pad = $("pad"), ctx = pad.getContext("2d", {willReadFrequently: true});
+const seen = $("seen").getContext("2d", {willReadFrequently: true});
+ort.env.wasm.wasmPaths = "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.22.0/dist/";
+ort.env.wasm.numThreads = 1;
+let session, drawing = false, busy = false, again = false;
+
+function reset() {
+  ctx.fillStyle = "#000"; ctx.fillRect(0, 0, 280, 280);
+  seen.fillStyle = "#000"; seen.fillRect(0, 0, 28, 28);
+  $("bars").innerHTML = "";
+}
+function point(e) {
+  const r = pad.getBoundingClientRect();
+  return [(e.clientX - r.left) * 280 / r.width, (e.clientY - r.top) * 280 / r.height];
+}
+pad.onpointerdown = e => {
+  drawing = true; pad.setPointerCapture(e.pointerId);
+  ctx.strokeStyle = "#fff"; ctx.lineWidth = 22; ctx.lineCap = ctx.lineJoin = "round";
+  ctx.beginPath(); const [x, y] = point(e); ctx.moveTo(x, y); ctx.lineTo(x + .1, y); ctx.stroke();
+};
+pad.onpointermove = e => { if (drawing) { ctx.lineTo(...point(e)); ctx.stroke(); } };
+pad.onpointerup = pad.onpointercancel = () => { drawing = false; predict(); };
+$("clear").onclick = reset;
+
+// Crop to the ink, scale the long side to 24 px and centre in 28×28, like the training images.
+function preprocess() {
+  const d = ctx.getImageData(0, 0, 280, 280).data;
+  let x0 = 280, y0 = 280, x1 = -1, y1 = -1;
+  for (let y = 0; y < 280; y++) for (let x = 0; x < 280; x++)
+    if (d[(y * 280 + x) * 4] > 20) {
+      x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y);
+    }
+  if (x1 < 0) return null;
+  const w = x1 - x0 + 1, h = y1 - y0 + 1, s = 24 / Math.max(w, h);
+  seen.fillStyle = "#000"; seen.fillRect(0, 0, 28, 28);
+  seen.imageSmoothingQuality = "high";
+  seen.drawImage(pad, x0, y0, w, h, (28 - w * s) / 2, (28 - h * s) / 2, w * s, h * s);
+  const px = seen.getImageData(0, 0, 28, 28).data;
+  return Float32Array.from({length: 784}, (_, i) => px[i * 4] / 255);
+}
+
+async function predict() {
+  if (!session) return;
+  if (busy) { again = true; return; }
+  const input = preprocess();
+  if (!input) return;
+  busy = true;
+  const {logits} = await session.run({image: new ort.Tensor("float32", input, [1, 1, 28, 28])});
+  const v = Array.from(logits.data), m = Math.max(...v);
+  const e = v.map(x => Math.exp(x - m)), sum = e.reduce((a, b) => a + b);
+  $("bars").innerHTML = e.map((p, i) => [p / sum, CLASSES[i]]).sort((a, b) => b[0] - a[0]).slice(0, 5)
+    .map(([p, c]) => `<div class="bar"><b>${c}</b><span><div style="width:${p * 100}%"></div></span><small>${(p * 100).toFixed(1)}%</small></div>`).join("");
+  busy = false;
+  if (again) { again = false; predict(); }
+}
+
+reset();
+ort.InferenceSession.create("model/vgg13_chars_fp16.onnx")
+  .then(s => { session = s; $("status").textContent = "Ready. Draw on the pad."; predict(); })
+  .catch(err => { $("status").textContent = "Could not load the model: " + err.message; });
+</script>
+</body>
+</html>
